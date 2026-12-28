@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.venv/
+env/
+
+# PyInstaller
+build/
+dist/
+
+# Tests
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Éditeurs / système
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Données personnelles : projets enregistrés et exports (plans de vrais logements)
+*.json
+*.pdf
+*.dxf
+
+# Divers
+*.log
+*.zip
+temp_*
