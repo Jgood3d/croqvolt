@@ -17,6 +17,7 @@ from ..domaine import (
     dupliquer_piece,
     nouvelle_piece,
 )
+from ..version import VERSION
 from . import actions
 from .onglet_dimensions import OngletDimensions
 from .onglet_eau import OngletEau
@@ -27,7 +28,7 @@ from .panneau_ensemble import PanneauEnsemble
 from .panneau_plan import PanneauPlan
 from .soutien import BoutonCafe, ouvrir_page_kofi
 
-NOM_APPLICATION = "Croq'Volt : aide au plan électrique (réf. NF C 15-100)"
+NOM_APPLICATION = f"Croq'Volt {VERSION} : aide au plan électrique (réf. NF C 15-100)"
 
 
 def projet_vierge() -> ProjetLogement:
@@ -402,6 +403,10 @@ class FenetrePrincipale(QMainWindow):
 
 def lancer():
     app = QApplication(sys.argv)
+    if sys.argv[1:2] == ["--verifier"]:  # logiciel compilé, voir verification.py
+        from ..verification import verifier
+
+        sys.exit(verifier(sys.argv[2]))
     fenetre = FenetrePrincipale()
     fenetre.show()
     sys.exit(app.exec())

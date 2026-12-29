@@ -1,0 +1,133 @@
+name: Publier une version
+
+# Compile Croq'Volt pour Windows et Linux, puis crée la release GitHub en BROUILLON :
+# il reste à la relire et à cliquer sur « Publish release ».
+#
+# Pour lancer : changer VERSION dans plan_elec/version.py, commit et push sur main, puis
+# Actions > Publier une version > Run workflow. Voir Build.md.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publier-version
+  cancel-in-progress: false
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # nécessaire pour voir les brouillons
+    outputs:
+      version: ${{ steps.lire.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Lire la version
+        id: lire
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(sed -n 's/^VERSION = "\([0-9]*\.[0-9]*\.[0-9]*\)".*/\1/p' plan_elec/version.py)
+          [ -n "$VERSION" ] || { echo "::error::VERSION illisible dans plan_elec/version.py (attendu : 1.2.3)"; exit 1; }
+          if [ "$(gh release view "v$VERSION" --json isDraft --jq .isDraft 2>/dev/null)" = "false" ]; then
+            echo "::error::La version $VERSION est déjà publiée : changez VERSION dans plan_elec/version.py"
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Version $VERSION" >> "$GITHUB_STEP_SUMMARY"
+
+  linux:
+    needs: version
+    runs-on: ubuntu-latest
+    # Compilé sur un système ancien (glibc 2.34) pour fonctionner sur Ubuntu 22.04, Debian 12 et plus récents.
+    container: rockylinux:9
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+      # Les bibliothèques xcb doivent être présentes ici pour que PyInstaller les embarque.
+      - name: Dépendances système
+        run: |
+          dnf -y install epel-release
+          dnf config-manager --set-enabled crb
+          dnf -y install python3.12 python3.12-pip findutils binutils poppler-utils \
+            mesa-libEGL mesa-libGL libxkbcommon libxkbcommon-x11 fontconfig dbus-libs glib2 \
+            libxcb xcb-util-cursor xcb-util-wm xcb-util-image xcb-util-keysyms \
+            xcb-util-renderutil xorg-x11-server-Xvfb
+      - name: Dépendances Python
+        run: |
+          python3.12 -m venv venv
+          venv/bin/pip install --upgrade pip
+          venv/bin/pip install -r requirements-dev.txt
+      - name: Tests
+        run: venv/bin/python -m pytest
+      - name: Compiler
+        run: venv/bin/pyinstaller --noconfirm --clean CroqVolt.spec
+      - name: Vérifier le logiciel compilé
+        run: |
+          code=0
+          QT_QPA_PLATFORM=xcb xvfb-run -a timeout 120 dist/CroqVolt/CroqVolt --verifier journal.txt || code=$?
+          cat journal.txt
+          exit $code
+      - name: Archive
+        run: tar czf "CroqVolt-$VERSION-Linux.tar.gz" -C dist CroqVolt
+      - uses: actions/upload-artifact@v6
+        with:
+          name: linux
+          path: CroqVolt-*-Linux.tar.gz
+          if-no-files-found: error
+
+  windows:
+    needs: version
+    runs-on: windows-latest
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Dépendances Python
+        run: python -m pip install -r requirements-dev.txt
+      - name: Compiler
+        run: pyinstaller --noconfirm --clean CroqVolt.spec
+      - name: Vérifier le logiciel compilé
+        shell: pwsh
+        run: |
+          $p = Start-Process dist\CroqVolt\CroqVolt.exe -ArgumentList "--verifier", "journal.txt" -PassThru
+          $null = $p.Handle   # sans cela, ExitCode peut rester vide
+          if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "Le logiciel ne répond pas" }
+          if (Test-Path journal.txt) { Get-Content journal.txt -Encoding utf8 }
+          if ($p.ExitCode -ne 0) { throw "Échec de la vérification (code $($p.ExitCode))" }
+      - name: Archive
+        shell: pwsh
+        run: Compress-Archive -Path dist\CroqVolt -DestinationPath "CroqVolt-$env:VERSION-Windows.zip"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: windows
+          path: CroqVolt-*-Windows.zip
+          if-no-files-found: error
+
+  brouillon:
+    needs: [version, linux, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # créer la release et y déposer les fichiers
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          path: fichiers
+          merge-multiple: true
+      - name: Release en brouillon
+        run: |
+          # Un brouillon du même numéro est remplacé ; une version publiée, jamais.
+          etat=$(gh release view "v$VERSION" --json isDraft --jq .isDraft 2>/dev/null || true)
+          if [ "$etat" = "true" ]; then gh release delete "v$VERSION" --yes; fi
+          gh release create "v$VERSION" fichiers/* --draft --target "$GITHUB_SHA" \
+            --title "Croq'Volt $VERSION" --notes-file .github/notes-version.md --generate-notes

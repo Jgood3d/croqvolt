@@ -58,6 +58,15 @@ L'avertissement figure aussi dans le logiciel (au démarrage, sous le plan et da
 - Export DXF d'une pièce ou du logement entier, pour un logiciel de CAO
 - Projets enregistrés dans un simple fichier JSON
 
+## Télécharger
+
+Les versions prêtes à l'emploi sont sur la page [Releases](https://github.com/Jgood3d/croqvolt/releases/latest), sans Python à installer :
+
+- **Windows** : décompressez **tout** le fichier `CroqVolt-<version>-Windows.zip`, puis lancez `CroqVolt.exe`. Le logiciel n'est pas signé : si Windows affiche un avertissement, cliquez sur « Informations complémentaires », puis « Exécuter quand même ».
+- **Linux** (64 bits, Ubuntu 22.04, Debian 12 ou plus récent) : `tar xzf CroqVolt-<version>-Linux.tar.gz`, puis `./CroqVolt/CroqVolt`.
+
+La suite concerne l'installation depuis les sources.
+
 ## Prérequis
 
 - Python 3.10 ou supérieur
@@ -92,6 +101,10 @@ Script de démonstration (génère un PDF d’exemple) :
 ```bash
 python exemples/demo_pdf.py
 ```
+
+## Publier une version
+
+GitHub compile les versions Windows et Linux : changez le numéro dans `plan_elec/version.py`, envoyez, puis lancez **Actions > Publier une version > Run workflow**. Détails dans [Build.md](Build.md).
 
 ## Compilation (exécutable autonome)
 
@@ -131,6 +144,7 @@ pytest
 | `plan_elec/exports/` | Dossier PDF (ReportLab) et DXF (ezdxf) |
 | `plan_elec/gui/` | Interface PyQt6 : fenêtre, onglets de saisie, panneau du plan, actions de fichier |
 | `plan_elec/ressources/` | Image du bouton « Buy me a coffee » |
+| `plan_elec/version.py` | Numéro de version |
 | `plan_elec/avertissement.py` | Texte d’avertissement (interface, PDF, DXF) |
 | `exemples/` | Script de démonstration |
 | `docs/` | Captures d'écran de ce README |

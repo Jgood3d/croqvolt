@@ -4,7 +4,7 @@ Application de bureau (Python / PyQt6) pour dessiner le plan électrique d'un lo
 
 > **Portée.** Outil d'aide au dessin de plans, pas un guide de la norme NF C 15-100 : voir `plan_elec/avertissement.py` (texte unique repris par l'interface, le PDF et le DXF).
 
-> État documenté : paquet `plan_elec` de 4 sous-paquets (~4500 lignes), 276 tests pytest.
+> État documenté : paquet `plan_elec` de 4 sous-paquets (~4500 lignes), 279 tests pytest.
 
 ---
 
@@ -38,6 +38,9 @@ Règle de dépendance : on ne remonte jamais. `domaine` n'importe rien d'autre (
 |---|---|
 | `lancer.py` | Point d'entrée (PyInstaller) ; `python -m plan_elec` fait de même |
 | `run.bat` | Lancement Windows en un clic : venv au premier lancement, dépendances, puis `lancer.py` |
+| `plan_elec/version.py` | Numéro de version (titre de la fenêtre, nom des fichiers publiés) |
+| `plan_elec/verification.py` | `CroqVolt --verifier journal.txt` : contrôle du logiciel compilé |
+| `.github/workflows/version.yml` | Tests, compilation Windows et Linux, release en brouillon |
 | `plan_elec/avertissement.py` | Textes d'avertissement (interface, PDF, DXF) |
 | **`plan_elec/domaine/`** | **Cœur métier, sans dépendance graphique** |
 | `catalogue.py` | Types d'appareils, de points d'eau et d'ouvertures : libellé, hauteur, symbole, règles. **Seul fichier à modifier pour ajouter un type** (sauf nouveau symbole : `rendu/symboles.py`) |

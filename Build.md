@@ -20,6 +20,18 @@ CroqVolt/
 └── Build.md
 ```
 
+## Publier une version (automatique)
+
+1. Changer `VERSION` dans `plan_elec/version.py` (exemple : `1.1.0`), puis commit et push sur `main`.
+2. Sur GitHub : **Actions > Publier une version > Run workflow**.
+3. GitHub lance les tests, compile pour Windows et Linux, vérifie que chaque logiciel compilé s'ouvre et exporte un PDF et un DXF, puis crée la release `v<version>` en **brouillon** avec les deux fichiers.
+4. Dans **Releases**, relire le brouillon et cliquer sur **Publish release**.
+
+Relancer avec le même numéro remplace le brouillon. Une version déjà publiée n'est jamais remplacée : il faut changer le numéro.
+Le texte commun des releases est dans `.github/notes-version.md`.
+
+La suite décrit la compilation sur son propre ordinateur.
+
 ## 2. Dépendances
 
 - `requirements.txt` : PyQt6, matplotlib, reportlab, ezdxf (exécution).
