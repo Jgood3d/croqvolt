@@ -62,7 +62,7 @@ L'avertissement figure aussi dans le logiciel (au démarrage, sous le plan et da
 
 Les versions prêtes à l'emploi sont sur la page [Releases](https://github.com/Jgood3d/croqvolt/releases/latest), sans Python à installer :
 
-- **Windows** : décompressez **tout** le fichier `CroqVolt-<version>-Windows.zip`, puis lancez `CroqVolt.exe`. Le logiciel n'est pas signé : si Windows affiche un avertissement, cliquez sur « Informations complémentaires », puis « Exécuter quand même ».
+- **Windows** (10 ou 11, 64 bits) : lancez `CroqVolt_Setup-<version>-Windows.exe` et suivez l'installation, sans droits administrateur. Pour mettre à jour, lancez simplement le nouvel installateur. Le logiciel n'est pas signé : si Windows affiche un avertissement, cliquez sur « Informations complémentaires », puis « Exécuter quand même ».
 - **Linux** (64 bits, Ubuntu 22.04, Debian 12 ou plus récent) : `tar xzf CroqVolt-<version>-Linux.tar.gz`, puis `./CroqVolt/CroqVolt`.
 
 La suite concerne l'installation depuis les sources.
@@ -124,7 +124,7 @@ Résultat : `dist/CroqVolt/CroqVolt`
 
 Double-cliquer sur `build.bat` (crée le venv, installe les dépendances et compile).
 
-Résultat : `dist\CroqVolt\CroqVolt.exe`
+Résultat : `dist\CroqVolt\CroqVolt.exe`, plus l'installateur `dist\CroqVolt_Setup-<version>-Windows.exe` si [Inno Setup](https://jrsoftware.org/isdl.php) est installé.
 
 Voir [Build.md](Build.md) pour les détails (taille, optimisations, exclusions Qt/Matplotlib…).
 
@@ -143,7 +143,8 @@ pytest
 | `plan_elec/rendu/` | Tracé Matplotlib : plan, éléments, symboles, cotations |
 | `plan_elec/exports/` | Dossier PDF (ReportLab) et DXF (ezdxf) |
 | `plan_elec/gui/` | Interface PyQt6 : fenêtre, onglets de saisie, panneau du plan, actions de fichier |
-| `plan_elec/ressources/` | Image du bouton « Buy me a coffee » |
+| `plan_elec/ressources/` | Icône et image du bouton « Buy me a coffee » |
+| `packaging/windows/` | Installateur Windows (Inno Setup) |
 | `plan_elec/version.py` | Numéro de version |
 | `plan_elec/avertissement.py` | Texte d’avertissement (interface, PDF, DXF) |
 | `exemples/` | Script de démonstration |

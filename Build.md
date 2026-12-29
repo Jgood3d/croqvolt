@@ -24,7 +24,7 @@ CroqVolt/
 
 1. Changer `VERSION` dans `plan_elec/version.py` (exemple : `1.1.0`), puis commit et push sur `main`.
 2. Sur GitHub : **Actions > Publier une version > Run workflow**.
-3. GitHub lance les tests, compile pour Windows et Linux, vérifie que chaque logiciel compilé s'ouvre et exporte un PDF et un DXF, puis crée la release `v<version>` en **brouillon** avec les deux fichiers.
+3. GitHub lance les tests, compile pour Windows et Linux, crée l'installateur Windows (Inno Setup, `packaging/windows/setup.iss`), vérifie que chaque logiciel s'ouvre et exporte un PDF et un DXF, puis crée la release `v<version>` en **brouillon** avec les deux fichiers.
 4. Dans **Releases**, relire le brouillon et cliquer sur **Publish release**.
 
 Relancer avec le même numéro remplace le brouillon. Une version déjà publiée n'est jamais remplacée : il faut changer le numéro.
@@ -53,7 +53,7 @@ pip install -r requirements-dev.txt
 pyinstaller --noconfirm --clean CroqVolt.spec
 ```
 
-Résultat : `dist\CroqVolt\CroqVolt.exe`.
+Résultat : `dist\CroqVolt\CroqVolt.exe`. Si Inno Setup est installé, `build.bat` crée aussi `dist\CroqVolt_Setup-<version>-Windows.exe`.
 
 ## 4. Linux (Ubuntu / Mint / Debian)
 

@@ -16,11 +16,12 @@ def _verifier():
     from .domaine import Piece, PointEau, PointElectrique, ProjetLogement
     from .exports.dxf import exporter_dxf_logement
     from .exports.pdf import generer_dossier_pdf
-    from .gui.fenetre import FenetrePrincipale
+    from .gui.fenetre import ICONE, FenetrePrincipale
     from .gui.soutien import IMAGE
 
-    if not IMAGE.is_file():
-        raise FileNotFoundError(IMAGE)
+    for image in (IMAGE, ICONE):
+        if not image.is_file():
+            raise FileNotFoundError(image)
     piece = Piece(
         "Séjour", 5.0, 4.0,
         electricite=[PointElectrique("tableau_elec", (0.0, 2.0)), PointElectrique("prise_simple", (5.0, 1.0), circuit_id="C1")],

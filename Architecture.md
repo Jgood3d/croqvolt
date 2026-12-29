@@ -4,7 +4,7 @@ Application de bureau (Python / PyQt6) pour dessiner le plan électrique d'un lo
 
 > **Portée.** Outil d'aide au dessin de plans, pas un guide de la norme NF C 15-100 : voir `plan_elec/avertissement.py` (texte unique repris par l'interface, le PDF et le DXF).
 
-> État documenté : paquet `plan_elec` de 4 sous-paquets (~4500 lignes), 279 tests pytest.
+> État documenté : paquet `plan_elec` de 4 sous-paquets (~4500 lignes), 280 tests pytest.
 
 ---
 
@@ -75,7 +75,8 @@ Règle de dépendance : on ne remonte jamais. `domaine` n'importe rien d'autre (
 | `panneau_circuits.py` | Onglet « Circuits du logement » : réglages, longueurs, alertes |
 | `actions.py` | Actions du menu Fichier : projet JSON, exports PDF et DXF |
 | `soutien.py` | Adresse Ko-fi (`URL_KOFI`) et `BoutonCafe`, à droite de la barre de menus ; aussi menu Aide |
-| **`plan_elec/ressources/`** | Image du bouton « Buy me a coffee » (embarquée par le `.spec`) |
+| **`plan_elec/ressources/`** | Icône et image du bouton « Buy me a coffee » (embarquées par le `.spec`) |
+| `packaging/windows/` | `setup.iss` (Inno Setup) et `avertissement.txt`, copie de `avertissement.py` affichée à l'installation (un test compare les deux) |
 | `exemples/demo_pdf.py` | Construit deux pièces et génère un PDF |
 | `tests/` | Mêmes sous-dossiers que le code : `domaine/`, `rendu/`, `exports/`, `gui/` |
 | `CroqVolt.spec`, `build.bat`, `build.sh`, `Build.md` | Compilation PyInstaller (voir §7) |

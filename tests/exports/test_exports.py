@@ -1,5 +1,6 @@
 import shutil
 import subprocess
+from pathlib import Path
 from io import BytesIO
 
 import pytest
@@ -53,6 +54,13 @@ def test_dxf_contient_la_note(tmp_path, piece):
     doc = ezdxf.readfile(str(f))
     textes = [t.dxf.text for t in doc.modelspace().query("TEXT")]
     assert avertissement.TEXTE_DXF in textes
+
+
+def test_avertissement_de_l_installateur_windows():
+    """L'installateur affiche une copie du texte : elle doit suivre avertissement.py."""
+    copie = Path(__file__).parents[2] / "packaging" / "windows" / "avertissement.txt"
+    attendu = f"{avertissement.TITRE}\n\n{avertissement.TEXTE_LONG}\n"
+    assert copie.read_text(encoding="utf-8-sig") == attendu
 
 
 def test_textes_d_avertissement():

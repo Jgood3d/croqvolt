@@ -1,6 +1,6 @@
 ## Télécharger
 
-- **Windows** : décompressez **tout** le fichier `Windows.zip`, puis lancez `CroqVolt.exe`. Le logiciel n'est pas signé : si Windows affiche un avertissement, cliquez sur « Informations complémentaires », puis « Exécuter quand même ».
+- **Windows** : lancez `CroqVolt_Setup-…-Windows.exe` et suivez l'installation (sans droits administrateur). Le logiciel n'est pas signé : si Windows affiche un avertissement, cliquez sur « Informations complémentaires », puis « Exécuter quand même ».
 - **Linux** (64 bits, Ubuntu 22.04, Debian 12 ou plus récent) : `tar xzf` sur le fichier `Linux.tar.gz`, puis `./CroqVolt/CroqVolt`.
 
 > [!WARNING]

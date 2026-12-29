@@ -1,8 +1,9 @@
 import copy
 import sys
+from pathlib import Path
 
 from PyQt6.QtCore import QSettings, Qt, QTimer
-from PyQt6.QtGui import QAction, QKeySequence, QShortcut
+from PyQt6.QtGui import QAction, QIcon, QKeySequence, QShortcut
 from PyQt6.QtWidgets import (
     QApplication, QCheckBox, QHBoxLayout, QLabel, QLineEdit, QListWidget,
     QMainWindow, QMessageBox, QPushButton, QSplitter, QTabWidget, QVBoxLayout, QWidget,
@@ -28,6 +29,7 @@ from .panneau_ensemble import PanneauEnsemble
 from .panneau_plan import PanneauPlan
 from .soutien import BoutonCafe, ouvrir_page_kofi
 
+ICONE = Path(__file__).resolve().parent.parent / "ressources" / "croqvolt.png"
 NOM_APPLICATION = f"Croq'Volt {VERSION} : aide au plan électrique (réf. NF C 15-100)"
 
 
@@ -403,6 +405,7 @@ class FenetrePrincipale(QMainWindow):
 
 def lancer():
     app = QApplication(sys.argv)
+    app.setWindowIcon(QIcon(str(ICONE)))
     if sys.argv[1:2] == ["--verifier"]:  # logiciel compilé, voir verification.py
         from ..verification import verifier
 

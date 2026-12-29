@@ -32,6 +32,19 @@ echo [4/4] Compilation avec PyInstaller...
 pyinstaller --noconfirm --clean CroqVolt.spec
 if errorlevel 1 goto erreur
 
+rem Installateur : seulement si Inno Setup est present sur ce PC.
+set "ISCC="
+for %%d in ("%ProgramFiles(x86)%\Inno Setup 6" "%ProgramFiles%\Inno Setup 6" "%LocalAppData%\Programs\Inno Setup 6" "%ProgramFiles%\Inno Setup 7" "%ProgramFiles(x86)%\Inno Setup 7" "%LocalAppData%\Programs\Inno Setup 7") do if exist "%%~d\ISCC.exe" set "ISCC=%%~d\ISCC.exe"
+if not defined ISCC (
+    echo [INFO] Inno Setup introuvable : pas d'installateur. Voir https://jrsoftware.org/isdl.php
+    goto fini
+)
+for /f %%v in ('python -c "import plan_elec.version as v; print(v.VERSION)"') do set "VERSION=%%v"
+echo Creation de l'installateur %VERSION% dans dist...
+"%ISCC%" /Qp /DAppVersion=%VERSION% packaging\windows\setup.iss
+if errorlevel 1 goto erreur
+
+:fini
 echo.
 echo ==========================================
 echo  Build termine avec succes

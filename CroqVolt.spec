@@ -5,7 +5,7 @@ a = Analysis(
     ['lancer.py'],
     pathex=['.'],
     binaries=[],
-    datas=[('plan_elec/ressources', 'plan_elec/ressources')],  # logo « Buy me a coffee »
+    datas=[('plan_elec/ressources', 'plan_elec/ressources')],  # icône et logo « Buy me a coffee »
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
@@ -54,6 +54,7 @@ exe = EXE(
     strip=False,
     upx=False,
     console=False,
+    icon='plan_elec/ressources/croqvolt.ico',
     disable_windowed_traceback=False,
     argv_emulation=False,
     target_arch=None,
